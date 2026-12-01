@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header><span class="logo">AI</span><div><h1>Interview Bot</h1><p>Practice. Improve. Get interview-ready.</p></div></header>
+    <section class="panel" id="setup">
+      <h2>Start a mock interview</h2>
+      <label for="topic">Choose an interview category</label>
+      <select id="topic">
+        <option>Python</option><option>Java</option><option>SQL</option><option>HR</option>
+      </select>
+      <button id="startBtn">Start Interview</button>
+      <p class="hint">Answer each question in your own words. You will receive automated practice feedback.</p>
+    </section>
+
+    <section class="panel hidden" id="interview">
+      <div class="progress"><span id="progressText">Question 1 of 5</span><div class="track"><div id="progressBar"></div></div></div>
+      <h2 id="question">Question</h2>
+      <label for="answer">Your answer</label>
+      <textarea id="answer" rows="7" placeholder="Type your answer here..."></textarea>
+      <button id="submitBtn">Submit Answer</button>
+      <div id="feedback" class="feedback hidden"></div>
+    </section>
+    <footer>Practice tool • Feedback is automated and intended for learning</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

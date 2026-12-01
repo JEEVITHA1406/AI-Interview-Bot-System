@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Report</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><main class="container">
+  <header><span class="logo">AI</span><div><h1>Interview Report</h1><p>Your practice session summary</p></div></header>
+  <section class="panel">
+    <h2>Overall practice score: {{ average }}/10</h2>
+    {% if answers %}
+      {% for item in answers %}
+        <article class="result">
+          <h3>{{ loop.index }}. {{ item.question }}</h3>
+          <p><strong>Your answer:</strong> {{ item.answer }}</p>
+          <p><strong>Practice score:</strong> {{ item.score }}/10</p>
+          <ul>{% for point in item.feedback %}<li>{{ point }}</li>{% endfor %}</ul>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>No completed interview report found. Start an interview first.</p>
+    {% endif %}
+    <a class="button-link" href="/">Start another interview</a>
+  </section>
+</main></body></html>
